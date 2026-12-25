@@ -7,8 +7,8 @@
       "id": "czbooks",
       "name": "Czbooks 小說狂人",
       "site": "https://czbooks.net/",
-      "lang": "Chinese",
-      "version": "1.0.0",
+      "lang": "中文, 汉语, 漢語",
+      "version": "1.0.1",
       "file": "lnreader/plugins/czbooks.js",
       "icon": "lnreader/icon.png"
     }

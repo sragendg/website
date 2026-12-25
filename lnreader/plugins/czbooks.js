@@ -9,9 +9,9 @@ class CzbooksPlugin {
   constructor() {
     this.id = "czbooks";
     this.name = "Czbooks 小說狂人";
-    this.icon = "src/zh/czbooks/icon.png";
+    this.icon = "src/cn/czbooks/icon.png";
     this.site = "https://czbooks.net/";
-    this.version = "1.0.0";
+    this.version = "1.0.1";
   }
 
   absolute(path) {
