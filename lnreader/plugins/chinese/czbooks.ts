@@ -2,6 +2,7 @@ import { fetchApi } from '@libs/fetch';
 import { Plugin } from '@/types/plugin';
 import { load as loadCheerio } from 'cheerio';
 import { NovelStatus } from '@libs/novelStatus';
+import { assertNoChallenge, checkResponse } from '@libs/pluginError';
 
 // Plugin LNReader orisinal untuk halaman publik czbooks.net (小說狂人).
 // Mengikuti quickstart resmi lnreader-plugins: file .ts di folder bahasa
@@ -12,7 +13,14 @@ class CzbooksPlugin implements Plugin.PluginBase {
   name = 'Czbooks 小說狂人';
   icon = 'src/cn/czbooks/icon.png';
   site = 'https://czbooks.net/';
-  version = '1.2.0';
+  version = '1.3.0';
+  imageRequestInit: Plugin.ImageRequestInit = {
+    headers: { Referer: 'https://czbooks.net/' },
+  };
+
+  resolveUrl(path: string): string {
+    return new URL(path, this.site).href;
+  }
 
   private absolute(path?: string): string | undefined {
     if (!path) return undefined;
@@ -25,9 +33,13 @@ class CzbooksPlugin implements Plugin.PluginBase {
   }
 
   private async getHTML(path: string) {
-    const res = await fetchApi(this.absolute(path) as string);
-    if (!res.ok) throw new Error('Czbooks: HTTP ' + res.status);
-    return loadCheerio(await res.text());
+    const url = this.absolute(path) as string;
+    const res = checkResponse(
+      await fetchApi(url, { headers: { Referer: this.site } }),
+    );
+    const html = await res.text();
+    assertNoChallenge(html, url, res.url);
+    return loadCheerio(html);
   }
 
   private parseList($: ReturnType<typeof loadCheerio>): Plugin.NovelItem[] {
@@ -53,7 +65,11 @@ class CzbooksPlugin implements Plugin.PluginBase {
     return novels;
   }
 
-  async popularNovels(pageNo: number): Promise<Plugin.NovelItem[]> {
+  async popularNovels(
+    pageNo: number,
+    options: Plugin.PopularNovelsOptions<Record<string, never>>,
+  ): Promise<Plugin.NovelItem[]> {
+    void options;
     const $ = await this.getHTML('/c/xuanhuan/' + pageNo);
     return this.parseList($);
   }
@@ -107,7 +123,7 @@ class CzbooksPlugin implements Plugin.PluginBase {
       const path = this.relative(href);
       if (seen.has(path)) return;
       seen.add(path);
-      chapters.push({ name: chapterName, path });
+      chapters.push({ name: chapterName, path, chapterNumber: chapters.length + 1 });
     });
 
     return {
