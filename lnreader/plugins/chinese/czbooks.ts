@@ -12,7 +12,7 @@ class CzbooksPlugin implements Plugin.PluginBase {
   name = 'Czbooks 小說狂人';
   icon = 'src/cn/czbooks/icon.png';
   site = 'https://czbooks.net/';
-  version = '1.1.0';
+  version = '1.2.0';
 
   private absolute(path?: string): string | undefined {
     if (!path) return undefined;
