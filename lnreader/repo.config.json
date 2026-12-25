@@ -13,6 +13,17 @@
       "source": "lnreader/plugins/chinese/czbooks.ts",
       "icon": "src/cn/czbooks/icon.png",
       "iconUrl": "https://avatars.githubusercontent.com/u/363506037?v=4"
+    },
+    {
+      "id": "fenrirealm",
+      "name": "FenriRealm",
+      "site": "https://fenrirealm.com/",
+      "lang": "Bahasa Indonesia",
+      "version": "1.0.0",
+      "file": "lnreader/.js/src/plugins/english/fenrirealm.js",
+      "source": "lnreader/plugins/english/fenrirealm.ts",
+      "icon": "src/en/fenrirealm/icon.png",
+      "iconUrl": "https://fenrirealm.com/img/logo/fenrir-logo.webp"
     }
   ]
 }
