@@ -4,12 +4,12 @@
   "branch": "main",
   "plugins": [
     {
-      "id": "contohfiktif",
-      "name": "Contoh Fiktif",
-      "site": "https://contoh-fiktif.example/",
-      "lang": "Bahasa Indonesia",
+      "id": "czbooks",
+      "name": "Czbooks 小說狂人",
+      "site": "https://czbooks.net/",
+      "lang": "Chinese",
       "version": "1.0.0",
-      "file": "lnreader/plugins/contohfiktif.js",
+      "file": "lnreader/plugins/czbooks.js",
       "icon": "lnreader/icon.png"
     }
   ]
