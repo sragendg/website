@@ -8,9 +8,11 @@
       "name": "Czbooks 小說狂人",
       "site": "https://czbooks.net/",
       "lang": "中文, 汉语, 漢語",
-      "version": "1.0.1",
-      "file": "lnreader/plugins/czbooks.js",
-      "icon": "lnreader/icon.png"
+      "version": "1.1.0",
+      "file": "lnreader/.js/src/plugins/chinese/czbooks.js",
+      "source": "lnreader/plugins/chinese/czbooks.ts",
+      "icon": "src/cn/czbooks/icon.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/363506037?v=4"
     }
   ]
 }

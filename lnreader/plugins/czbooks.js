@@ -11,7 +11,7 @@ class CzbooksPlugin {
     this.name = "Czbooks 小說狂人";
     this.icon = "src/cn/czbooks/icon.png";
     this.site = "https://czbooks.net/";
-    this.version = "1.0.1";
+    this.version = "1.1.0";
   }
 
   absolute(path) {
@@ -109,7 +109,7 @@ class CzbooksPlugin {
       author,
       summary,
       status,
-      genres,
+      genres: genres.join(", "),
       chapters,
     };
   }
