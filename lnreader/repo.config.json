@@ -1,0 +1,16 @@
+{
+  "username": "sragendg",
+  "repo": "website",
+  "branch": "main",
+  "plugins": [
+    {
+      "id": "contohfiktif",
+      "name": "Contoh Fiktif",
+      "site": "https://contoh-fiktif.example/",
+      "lang": "Bahasa Indonesia",
+      "version": "1.0.0",
+      "file": "lnreader/plugins/contohfiktif.js",
+      "icon": "lnreader/icon.png"
+    }
+  ]
+}
